@@ -1,5 +1,5 @@
 /**
- * Emits six static HTML files, one per route, so every page carries its own title,
+ * Emits seven static HTML files, one per route, so every page carries its own title,
  * description, canonical and robots tag in the served HTML — client-side tags are not
  * enough for a crawler or a link preview.
  *
@@ -21,8 +21,9 @@ const PEOPLE = [
   { slug: 'founder', name: 'Pawan Kumar Meena', role: 'Founder & CTO' },
   { slug: 'cofounder', name: 'Vishnu Meena', role: 'Co-founder & COO' },
   { slug: 'ceo', name: 'Krishna Namdev', role: 'CEO & Founding Engineer' },
-  { slug: 'cmo', name: 'Gaurav', role: 'CMO' },
+  { slug: 'cmo', name: 'Jaswant Dehariya', role: 'CMO & Founding Engineer' },
   { slug: 'engineering', name: 'Yuvkesh Meena', role: 'Founding Engineer' },
+  { slug: 'gaurav', name: 'Gaurav', role: 'Founding Engineer' },
 ];
 
 /** Routes written to disk; every person page is indexable. */
@@ -32,7 +33,7 @@ const ROUTES = [
     canonical: `${SITE_URL}/`,
     title: 'Bansify — Leadership',
     description:
-      'Bansify builds consumer cloud software — Account, Mail and AI. Five people, five roles, one company at the earliest possible stage.',
+      'Bansify builds consumer cloud software — Account, Mail and AI. Six people, six roles, one company at the earliest possible stage.',
     robots: 'index,follow,max-image-preview:large',
   },
   ...PEOPLE.map((person) => ({

@@ -293,7 +293,7 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(23px, 3.6vw, 48px);
+  gap: clamp(14px, 1.8vw, 24px);
   flex: 1;
 }
 
@@ -306,6 +306,7 @@ svg {
 
 .desktop-nav a {
   color: var(--muted-strong);
+  white-space: nowrap;
 }
 
 .desktop-nav a:hover,

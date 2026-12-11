@@ -1,8 +1,8 @@
 /**
- * The five people, their titles and their written remits.
+ * The six people, their titles and their written remits.
  *
  * Every line here is the agreed text: nothing is added, softened or promoted. "Founding
- * Engineer" is a date, not a rank — Krishna and Yuvkesh hold the same title.
+ * Engineer" is a date, not a rank — Krishna, Jaswant, Yuvkesh and Gaurav hold the same title.
  */
 
 export interface Person {
@@ -20,9 +20,9 @@ export interface Person {
 export const SITE = {
   name: 'Bansify',
   title: 'Bansify — Leadership',
-  tagline: 'Five people. Five roles. One company at the earliest possible stage.',
+  tagline: 'Six people. Six roles. One company at the earliest possible stage.',
   description:
-    'Bansify builds consumer cloud software — Account, Mail and AI. Five people, five roles, one company at the earliest possible stage.',
+    'Bansify builds consumer cloud software — Account, Mail and AI. Six people, six roles, one company at the earliest possible stage.',
   url: 'https://leadership.bansify.com',
   orgUrl: 'https://www.bansify.com',
   githubUrl: 'https://github.com/Bansify',
@@ -41,9 +41,9 @@ export const PEOPLE: Person[] = [
       'architecture, code standard and how the product looks',
       'the final call when the argument has run its course',
     ],
-    aim: 'One release a stranger can install without being taught. Five written reviews on 25 February 2027, one per person.',
+    aim: 'One release a stranger can install without being taught. Six written reviews on 25 February 2027, one per person.',
     boundary:
-      'Nothing is signed for a company that does not exist. No sixth title without a written role, a number and a boundary.',
+      'Nothing is signed for a company that does not exist. No seventh title without a written role, a number and a boundary.',
   },
   {
     slug: 'cofounder',
@@ -74,16 +74,17 @@ export const PEOPLE: Person[] = [
   },
   {
     slug: 'cmo',
-    name: 'Gaurav',
-    role: 'CMO',
+    name: 'Jaswant Dehariya',
+    role: 'CMO & Founding Engineer',
     reportsTo: 'Founder & CTO',
     owns: [
       'distribution — real people who find us, open the product and come back',
       'the message: one sentence that makes a stranger curious, the same everywhere',
+      'engineering, with the founder: web, Android, AI tools and automation',
     ],
-    aim: 'Ten real users in the first thirty days — not downloads, not followers, not impressions. A written record of which channel produced which user.',
+    aim: 'Ten real users in the first thirty days — not downloads, not followers, not impressions. A written record of which channel produced which user, alongside shipped engineering work.',
     boundary:
-      'No spending, the budget is INR 0. No purchased followers, no bots, no review farming. No product decisions, no code.',
+      'No spending, the budget is INR 0. No purchased followers, no bots, no review farming. Product roadmap and final architectural calls belong to the founder; no signatures of any kind.',
   },
   {
     slug: 'engineering',
@@ -91,13 +92,27 @@ export const PEOPLE: Person[] = [
     role: 'Founding Engineer',
     reportsTo: 'Founder & CTO',
     owns: [
-      'engineering, with the founders — one of three people who can touch the code',
+      'engineering, with the founder and founding engineers — core product code',
       'release hygiene: builds, versioning, store releases',
       'review and documentation',
     ],
     aim: 'A working part of Bansify AI built and demonstrated. CI green at all times, no working day ends red.',
     boundary:
       'No signatures of any kind. Not an officer of the company — no C designation, no statutory post, no signatory authority.',
+  },
+  {
+    slug: 'gaurav',
+    name: 'Gaurav',
+    role: 'Founding Engineer',
+    reportsTo: 'Founder & CTO',
+    owns: [
+      'engineering, with the founder and founding engineers — building and shipping product code',
+      'feature implementation, fixes and testing across Bansify products',
+      'code quality and keeping assigned work ready for release',
+    ],
+    aim: 'Ship working, reviewed features for the first public release. Keep builds clean and assigned work delivered on schedule.',
+    boundary:
+      'No signatures of any kind. Not an officer of the company — no C designation, no statutory post, no signatory authority. Product roadmap belongs to the founder.',
   },
 ];
 

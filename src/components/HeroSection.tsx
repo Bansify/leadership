@@ -1,6 +1,6 @@
 import { PEOPLE, SITE } from '../data/profileData';
 
-/** Overview: the title, one line, and five cards — the founder first but not larger. */
+/** Overview: the title, one line, and six cards — the founder first but not larger. */
 export function HeroSection() {
   return (
     <section className="hero-section" id="top" aria-labelledby="page-title">

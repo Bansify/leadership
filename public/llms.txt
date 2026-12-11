@@ -1,16 +1,17 @@
 # Bansify — Leadership
 
-> Bansify builds consumer cloud software — Account, Mail and AI. Five people, five roles, one
+> Bansify builds consumer cloud software — Account, Mail and AI. Six people, six roles, one
 > company at the earliest possible stage.
 
 ## Pages
 
-- https://leadership.bansify.com/ — overview, five cards
+- https://leadership.bansify.com/ — overview, six cards
 - https://leadership.bansify.com/founder/ — Pawan Kumar Meena, Founder & CTO
 - https://leadership.bansify.com/cofounder/ — Vishnu Meena, Co-founder & COO
 - https://leadership.bansify.com/ceo/ — Krishna Namdev, CEO & Founding Engineer
-- https://leadership.bansify.com/cmo/ — Gaurav, CMO
+- https://leadership.bansify.com/cmo/ — Jaswant Dehariya, CMO & Founding Engineer
 - https://leadership.bansify.com/engineering/ — Yuvkesh Meena, Founding Engineer
+- https://leadership.bansify.com/gaurav/ — Gaurav, Founding Engineer
 
 ## Notes
 

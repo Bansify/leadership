@@ -2,17 +2,18 @@
 
 The leadership page for Bansify, served at **https://leadership.bansify.com**.
 
-Five people, five roles, one company at the earliest possible stage. Each person has a page
+Six people, six roles, one company at the earliest possible stage. Each person has a page
 that states what they own, their ninety-day aim, and what is not theirs.
 
 | Route | Person | Role | Reports to |
 | --- | --- | --- | --- |
-| `/` | — | overview, five cards | — |
+| `/` | — | overview, six cards | — |
 | `/founder/` | Pawan Kumar Meena | Founder & CTO | nobody |
 | `/cofounder/` | Vishnu Meena | Co-founder & COO | Founder & CTO |
 | `/ceo/` | Krishna Namdev | CEO & Founding Engineer | Founder & CTO |
-| `/cmo/` | Gaurav | CMO | Founder & CTO |
+| `/cmo/` | Jaswant Dehariya | CMO & Founding Engineer | Founder & CTO |
 | `/engineering/` | Yuvkesh Meena | Founding Engineer | Founder & CTO |
+| `/gaurav/` | Gaurav | Founding Engineer | Founder & CTO |
 
 ## Rules the site holds to
 
@@ -29,7 +30,7 @@ that states what they own, their ninety-day aim, and what is not theirs.
 
 ```bash
 npm install
-npm run build          # vite build, then scripts/prerender.mjs writes six static HTML files
+npm run build          # vite build, then scripts/prerender.mjs writes seven static HTML files
 ```
 
 Cloudflare Pages: project `leadership`, production branch `main`, build `npm run build`,
