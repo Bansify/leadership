@@ -25,7 +25,7 @@ const PEOPLE = [
   { slug: 'engineering', name: 'Yuvkesh Meena', role: 'Founding Engineer' },
 ];
 
-/** Routes written to disk; /engineering/ is noindex but still crawlable. */
+/** Routes written to disk; every person page is indexable. */
 const ROUTES = [
   {
     dir: '',
@@ -40,8 +40,8 @@ const ROUTES = [
     canonical: `${SITE_URL}/${person.slug}/`,
     title: `${person.name} — ${person.role} | Bansify`,
     description: `${person.name} is ${person.role} at Bansify. What they own, their ninety-day aim, and what is not theirs.`,
-    robots:
-      person.slug === 'engineering' ? 'noindex, follow' : 'index,follow,max-image-preview:large',
+    robots: 'index,follow,max-image-preview:large',
+    person,
   })),
 ];
 
@@ -84,9 +84,21 @@ function rewriteHead(document, route) {
     `<meta name="twitter:description" content="${escapeAttr(route.description)}" />`,
   );
 
-  // The Organization block belongs on the overview only; no Person schema anywhere.
+  // The overview keeps its Organization block; every person page gets its own
+  // Person schema so the page can be understood without rendering JavaScript.
   if (route.dir !== '') {
-    out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/, '');
+    const personLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: route.person.name,
+      jobTitle: route.person.role,
+      url: route.canonical,
+      worksFor: { '@type': 'Organization', name: 'Bansify', url: ORG_URL },
+    };
+    out = out.replace(
+      /<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/,
+      `<script type="application/ld+json">${JSON.stringify(personLd)}</script>\n    `,
+    );
   }
 
   return out;

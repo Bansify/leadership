@@ -1,8 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://leadership.bansify.com/</loc></url>
-  <url><loc>https://leadership.bansify.com/founder/</loc></url>
-  <url><loc>https://leadership.bansify.com/cofounder/</loc></url>
-  <url><loc>https://leadership.bansify.com/ceo/</loc></url>
-  <url><loc>https://leadership.bansify.com/cmo/</loc></url>
+  <url>
+    <loc>https://leadership.bansify.com/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://leadership.bansify.com/founder/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://leadership.bansify.com/cofounder/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://leadership.bansify.com/ceo/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://leadership.bansify.com/cmo/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://leadership.bansify.com/engineering/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
 </urlset>
