@@ -1,21 +1,22 @@
-# Bansify — Leadership
+# Bansify — Leadership & Portfolios
 
-> Bansify builds consumer cloud software — Account, Mail and AI. Six people, six roles, one
-> company at the earliest possible stage.
+> Bansify builds connected consumer cloud software — led by Bansify Browser (dual-engine Firefox &
+> Chrome core, extensions, developer tools, cloud sync, inbuilt file manager, notes, custom email
+> address & inbox, Bansify Drive with free storage offer, and unified accounts management) alongside
+> Bansify Account, Mail, Drive, Notes, and AI.
 
 ## Pages
 
-- https://leadership.bansify.com/ — overview, six cards
-- https://leadership.bansify.com/founder/ — Pawan Kumar Meena, Founder & CTO
+- https://leadership.bansify.com/ — Overview, Bansify Browser flagship showcase, and all 6 portfolios
+- https://leadership.bansify.com/founder/ — Pawan Kumar Meena, Founder & CTO (99% builder of Bansify Browser)
 - https://leadership.bansify.com/cofounder/ — Vishnu Meena, Co-founder & COO
 - https://leadership.bansify.com/ceo/ — Krishna Namdev, CEO & Founding Engineer
-- https://leadership.bansify.com/cmo/ — Jaswant Dehariya, CMO & Founding Engineer
+- https://leadership.bansify.com/cmo/ — Jaswant Dehariya, Founding Engineer & Chief Marketing Officer
 - https://leadership.bansify.com/engineering/ — Yuvkesh Meena, Founding Engineer
 - https://leadership.bansify.com/gaurav/ — Gaurav, Founding Engineer
 
-## Notes
+## Ecosystem
 
-- Bansify is not yet a registered company. The titles are internal designations, not
-  statutory posts or directorships.
-- Each person's page states what they own, their ninety-day aim, and what is not theirs.
-- Organization: https://www.bansify.com · Source: https://github.com/Bansify
+- Main website: https://www.bansify.com
+- GitHub organization: https://github.com/Bansify
+- Flagship browser: Bansify Browser (Dual-engine Firefox & Chrome, Extensions, DevTools, Cloud Sync, File Manager, Notes, Custom Email & Inbox, Drive with free storage, Accounts Management)

@@ -18,11 +18,13 @@
         // The stylesheet still follows the device theme if storage is unavailable.
       }
     </script>
-    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="application-name" content="Bansify Leadership" />
-    <meta name="description" content="Meet the six builders shaping Bansify — creators of Bansify Browser, Account, Mail, Drive, Notes, and AI." />
+    <meta name="author" content="Bansify" />
+    <meta name="keywords" content="Bansify, Bansify Browser, Bansify Leadership, Pawan Kumar Meena, Vishnu Meena, Krishna Namdev, Jaswant Dehariya, Yuvkesh Meena, Gaurav, dual engine browser, consumer cloud" />
+    <meta name="description" content="Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI. Explore our dual-engine browser and every leader's portfolio." />
 
-    <title>Bansify — Leadership &amp; Portfolios</title>
+    <title>Bansify Leadership – Builders of Bansify Browser &amp; Cloud</title>
     <link rel="canonical" href="https://leadership.bansify.com/" />
     <link rel="icon" type="image/png" href="/assets/aistudio/bansify-200x200_25efa895.png" />
     <link rel="apple-touch-icon" href="/assets/aistudio/bansify-200x200_25efa895.png" />
@@ -34,21 +36,56 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="Bansify Leadership" />
-    <meta property="og:title" content="Bansify — Leadership &amp; Portfolios" />
-    <meta property="og:description" content="Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI." />
+    <meta property="og:title" content="Bansify Leadership – Builders of Bansify Browser &amp; Cloud" />
+    <meta property="og:description" content="Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI. Explore our dual-engine browser and every leader's portfolio." />
     <meta property="og:url" content="https://leadership.bansify.com/" />
+    <meta property="og:image" content="https://leadership.bansify.com/assets/aistudio/icon_e0438ea1.png" />
+    <meta property="og:image:alt" content="Bansify Browser — Dual-engine consumer cloud workspace" />
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Bansify — Leadership &amp; Portfolios" />
-    <meta name="twitter:description" content="Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bansify Leadership – Builders of Bansify Browser &amp; Cloud" />
+    <meta name="twitter:description" content="Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI. Explore our dual-engine browser and every leader's portfolio." />
+    <meta name="twitter:image" content="https://leadership.bansify.com/assets/aistudio/icon_e0438ea1.png" />
+    <meta name="twitter:image:alt" content="Bansify Browser — Dual-engine consumer cloud workspace" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Bansify",
-        "url": "https://www.bansify.com",
-        "sameAs": "https://github.com/Bansify"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.bansify.com/#organization",
+            "name": "Bansify",
+            "url": "https://www.bansify.com",
+            "logo": "https://leadership.bansify.com/assets/aistudio/bansify-200x200_25efa895.png",
+            "sameAs": ["https://github.com/Bansify"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://leadership.bansify.com/#website",
+            "name": "Bansify Leadership",
+            "url": "https://leadership.bansify.com/",
+            "publisher": { "@id": "https://www.bansify.com/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Bansify Browser",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "All",
+            "image": "https://leadership.bansify.com/assets/aistudio/icon_e0438ea1.png",
+            "description": "Dual-engine Firefox and Chrome browser with extensions, developer tools, cloud sync, inbuilt file manager, notes, custom email inbox, Drive with free storage offer, and accounts management.",
+            "creator": {
+              "@type": "Person",
+              "name": "Pawan Kumar Meena",
+              "url": "https://leadership.bansify.com/founder/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
       }
     </script>
   </head>

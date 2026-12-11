@@ -36,7 +36,8 @@
   --accent-mint-hover: #baeac7;
   --accent-mint-ink: #0f3d23;
 
-  --card-shadow: 0 1px 2px rgba(22, 24, 48, 0.04), 0 6px 20px rgba(22, 24, 48, 0.03);
+  --card-shadow: 0 1px 2px rgba(22, 24, 48, 0.04), 0 8px 24px rgba(22, 24, 48, 0.045);
+  --card-shadow-hover: 0 2px 6px rgba(22, 24, 48, 0.06), 0 14px 32px rgba(22, 24, 48, 0.075);
   --drawer-shadow: 12px 0 40px rgba(16, 18, 36, 0.16);
   --popover-shadow: 0 14px 34px rgba(18, 20, 42, 0.12);
 
@@ -101,7 +102,8 @@
     --accent-mint-hover: #ddf8e4;
     --accent-mint-ink: #103f25;
 
-    --card-shadow: none;
+    --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 8px 24px rgba(0, 0, 0, 0.22);
+    --card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 32px rgba(0, 0, 0, 0.32);
     --drawer-shadow: 16px 0 48px rgba(0, 0, 0, 0.55);
     --popover-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
 
@@ -165,7 +167,8 @@
   --accent-mint-hover: #ddf8e4;
   --accent-mint-ink: #103f25;
 
-  --card-shadow: none;
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 8px 24px rgba(0, 0, 0, 0.22);
+  --card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 32px rgba(0, 0, 0, 0.32);
   --drawer-shadow: 16px 0 48px rgba(0, 0, 0, 0.55);
   --popover-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
 
@@ -512,17 +515,6 @@ p {
   box-shadow: none;
 }
 
-.topbar-person-thumb {
-  display: block;
-  width: 36px;
-  height: 36px;
-  border-radius: 9999px;
-  object-fit: cover;
-  object-position: center top;
-  border: 2px solid var(--border-strong);
-  flex-shrink: 0;
-}
-
 /* ==========================================================================
    Sidebar & Mobile Slide-Over Drawer (matches Bansify Account / Mail)
    ========================================================================== */
@@ -680,14 +672,6 @@ p {
   color: var(--nav-icon-cyan);
 }
 
-.nav-label-stack {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
 .nav-label {
   flex: 1;
   min-width: 0;
@@ -696,123 +680,34 @@ p {
   white-space: nowrap;
 }
 
-.nav-subrole {
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.nav-pill.is-active .nav-subrole {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.nav-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 26px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 9999px;
-  background: var(--accent-mint);
-  color: var(--accent-mint-ink);
-  font-size: 0.78rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
 .sidebar-bottom {
   position: relative;
   z-index: 1;
-  padding-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.sidebar-meta-note {
+  padding: 14px 4px 2px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 10px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  justify-content: flex-end;
 }
 
-.sidebar-meta-note a {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: var(--text-secondary);
-  font-weight: 500;
-  transition: color 150ms ease;
-}
-
-.sidebar-meta-note a:hover {
-  color: var(--text-primary);
-}
-
-.sidebar-account-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 22px;
-  background: var(--bg-surface-alt);
-  border: 1px solid var(--border-subtle);
-}
-
-.sidebar-account-info {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-width: 0;
-}
-
-.sidebar-account-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.sidebar-account-text strong {
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-
-.sidebar-account-text span {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Circular Theme Toggle (exact match to Bansify drawer toggle) */
+/* Circular Theme Toggle */
 .theme-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 9999px;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: var(--bg-surface-alt);
   color: var(--text-primary);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 150ms ease, transform 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .theme-trigger:hover {
-  background: var(--bg-surface-hover);
+  background: var(--bg-surface-alt-hover);
+  border-color: var(--border-strong);
 }
 
 .theme-trigger:active {
@@ -848,7 +743,7 @@ p {
 .drawer-panel {
   position: relative;
   z-index: 1;
-  width: min(312px, 84vw);
+  width: min(304px, 84vw);
   height: 100dvh;
   background: var(--bg-surface);
   border-right: 1px solid var(--border-subtle);
@@ -878,7 +773,7 @@ p {
 }
 
 /* ==========================================================================
-   Top Floating Pill Search Bar (matches Bansify Account top bar)
+   Top Clean Pill Header (3-Line Menu + Bansify Leadership)
    ========================================================================== */
 
 .topbar {
@@ -887,8 +782,8 @@ p {
   z-index: 40;
   padding: 12px 18px 10px;
   background: var(--bg-topbar);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .topbar-shell {
@@ -897,9 +792,9 @@ p {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   min-height: 54px;
-  padding: 6px 8px;
+  padding: 6px 18px 6px 8px;
   border-radius: 9999px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -916,153 +811,32 @@ p {
   cursor: pointer;
   border-radius: 9999px;
   flex-shrink: 0;
+  transition: transform 150ms ease;
 }
 
-.topbar-search {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 6px 0 8px;
-  cursor: text;
+.topbar-menu-btn:active {
+  transform: scale(0.95);
 }
 
-.topbar-search-icon {
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.topbar-search input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  font-size: 0.94rem;
-  color: var(--text-primary);
-  outline: none;
-}
-
-.topbar-search input::placeholder {
-  color: var(--text-muted);
-}
-
-.topbar-search input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.topbar-clear-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9999px;
-  border: 0;
-  background: var(--bg-surface-alt);
-  color: var(--text-secondary);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.topbar-clear-btn:hover {
-  background: var(--bg-surface-alt-hover);
-  color: var(--text-primary);
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.topbar-ext-link {
-  display: none;
-  align-items: center;
-  gap: 5px;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 9999px;
-  background: var(--bg-surface-alt);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 150ms ease;
-}
-
-.topbar-ext-link:hover {
-  background: var(--bg-surface-alt-hover);
-}
-
-.topbar-theme-btn {
-  width: 36px;
-  height: 36px;
-  background: var(--bg-surface-alt);
-}
-
-.topbar-avatar-link {
-  display: inline-flex;
-  border-radius: 9999px;
-}
-
-/* Search quick-jump dropdown (for person pages) */
-.search-popover {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  z-index: 80;
-  padding: 8px;
-  border-radius: 22px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--popover-shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.search-popover-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  color: var(--text-secondary);
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.search-popover-item:hover {
-  background: var(--bg-surface-alt);
-  color: var(--text-primary);
-}
-
-.search-popover-copy {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.search-popover-copy strong {
+.topbar-title {
   font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 1.04rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.search-popover-copy span {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.topbar-title strong {
+  font-weight: 700;
 }
 
-.search-popover-empty {
-  padding: 14px 16px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
+.topbar-title span {
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 @media (min-width: 960px) {
@@ -1071,16 +845,12 @@ p {
   }
 
   .topbar-shell {
-    padding: 6px 10px 6px 14px;
+    padding: 8px 22px;
+    min-height: 52px;
   }
 
-  .topbar-menu-btn,
-  .topbar-theme-btn {
+  .topbar-menu-btn {
     display: none;
-  }
-
-  .topbar-ext-link {
-    display: inline-flex;
   }
 }
 
@@ -1098,7 +868,7 @@ p {
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 24px;
   padding: 28px 30px;
   border-radius: 28px;
@@ -1107,12 +877,56 @@ p {
   box-shadow: var(--card-shadow);
 }
 
+.hero-top-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.overview-highlights-bar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 720px) {
+  .overview-highlights-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.overview-highlight-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.overview-highlight-item strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.58rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.overview-highlight-item span {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
 .card-blob {
   position: absolute;
-  top: -32px;
+  top: -36px;
   right: -28px;
-  width: 240px;
-  height: 240px;
+  width: 260px;
+  height: 260px;
   border-radius: 42% 58% 54% 46% / 44% 46% 54% 56%;
   background: var(--bg-blob);
   pointer-events: none;
@@ -1462,6 +1276,7 @@ p {
 .leader-card:hover {
   background: var(--bg-surface-hover);
   border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
   transform: translateY(-2px);
 }
 
@@ -1481,13 +1296,28 @@ p {
   gap: 12px;
 }
 
+.leader-photo-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-alt);
+  display: block;
+  flex-shrink: 0;
+}
+
 .leader-card-photo {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center top;
-  border: 1px solid var(--border-strong);
+  display: block;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.leader-card:hover .leader-card-photo {
+  transform: scale(1.06);
 }
 
 .leader-project-count {
@@ -1546,19 +1376,6 @@ p {
 
 .leader-card:hover .leader-card-cta svg {
   transform: translateX(3px);
-}
-
-.empty-search-card {
-  padding: 32px 24px;
-  border-radius: 24px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  color: var(--text-secondary);
 }
 
 /* Ecosystem Suite Strip */
@@ -1659,6 +1476,18 @@ p {
   display: none;
 }
 
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 120;
+  background: var(--accent-primary);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
 .jump-link {
   padding: 6px 12px;
   border-radius: 9999px;
@@ -1672,6 +1501,11 @@ p {
 .jump-link:hover {
   background: var(--bg-surface-alt);
   color: var(--text-primary);
+}
+
+.jump-link.is-active {
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
 }
 
 /* 1. Portfolio Split Hero Card */
@@ -1827,16 +1661,45 @@ p {
   display: block;
 }
 
-.portrait-caption-bar {
+.portrait-caption-bar,
+.portrait-browser-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   padding: 10px 14px;
   border-radius: 16px;
   background: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
   font-size: 0.82rem;
   font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.portrait-browser-bar img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.portrait-browser-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.portrait-browser-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.portrait-browser-copy span {
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
@@ -3114,6 +2977,31 @@ p {
   max-width: 72ch;
 }
 
+.back-to-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--popover-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease, border-color 150ms ease;
+}
+
+.back-to-top-btn:hover {
+  background: var(--bg-surface-alt);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
 /* ==========================================================================
    Mobile Adaptations & Reduced Motion
    ========================================================================== */
@@ -3126,7 +3014,7 @@ p {
     padding: 20px;
   }
 
-  .hero-card,
+  .hero-top-row,
   .browser-identity,
   .bansify-banner-card {
     flex-direction: column;

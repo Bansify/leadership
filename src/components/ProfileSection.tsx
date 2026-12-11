@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
@@ -26,18 +27,21 @@ interface ProfileSectionProps {
 }
 
 const SECTION_LINKS = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#journey', label: 'Journey' },
-  { href: '#education', label: 'Education' },
-  { href: '#services', label: 'Services' },
-  { href: '#contact', label: 'Contact' },
+  { id: 'about', href: '#about', label: 'About' },
+  { id: 'skills', href: '#skills', label: 'Skills' },
+  { id: 'projects', href: '#projects', label: 'Projects' },
+  { id: 'journey', href: '#journey', label: 'Journey' },
+  { id: 'education', href: '#education', label: 'Education' },
+  { id: 'services', href: '#services', label: 'Services' },
+  { id: 'contact', href: '#contact', label: 'Contact' },
 ];
 
 export function ProfileSection({ person }: ProfileSectionProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState('all');
+  const [activeSectionId, setActiveSectionId] = useState('about');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [copied, setCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
@@ -80,6 +84,42 @@ export function ProfileSection({ person }: ProfileSectionProps) {
 
     return () => window.clearInterval(interval);
   }, [person.taglineRoles]);
+
+  // Reading progress bar + back-to-top visibility + scroll-spy active section
+  useEffect(() => {
+    const updateScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0);
+      setShowBackToTop(scrollTop > 480);
+    };
+
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+
+    let observer: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (visible?.target.id) {
+            setActiveSectionId(visible.target.id);
+          }
+        },
+        { rootMargin: '-30% 0px -55% 0px' },
+      );
+
+      for (const item of SECTION_LINKS) {
+        const element = document.getElementById(item.id);
+        if (element) observer.observe(element);
+      }
+    }
+
+    return () => {
+      window.removeEventListener('scroll', updateScroll);
+      observer?.disconnect();
+    };
+  }, []);
 
   // Modal keyboard & scroll handling
   useEffect(() => {
@@ -151,6 +191,13 @@ export function ProfileSection({ person }: ProfileSectionProps) {
 
   return (
     <article className="portfolio-page" aria-labelledby="profile-heading">
+      {/* Subtle 2px top reading progress bar */}
+      <div
+        className="reading-progress-bar"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
+
       {/* Top breadcrumb + section quick jump */}
       <div className="portfolio-top-bar">
         <a className="back-link" href="/">
@@ -160,7 +207,11 @@ export function ProfileSection({ person }: ProfileSectionProps) {
 
         <nav className="portfolio-jump-nav" aria-label="Portfolio sections">
           {SECTION_LINKS.map((item) => (
-            <a key={item.href} href={item.href} className="jump-link">
+            <a
+              key={item.href}
+              href={item.href}
+              className={`jump-link${activeSectionId === item.id ? ' is-active' : ''}`}
+            >
               {item.label}
             </a>
           ))}
@@ -252,42 +303,34 @@ export function ProfileSection({ person }: ProfileSectionProps) {
                     alt={person.portraits.heroAlt}
                     width={360}
                     height={440}
+                    fetchPriority="high"
                   />
                 </div>
-                <div className="portrait-caption-bar">
-                  <img
-                    className="brand-logo-img brand-logo-mini"
-                    src={BANSIFY_LOGO}
-                    alt=""
-                    width={24}
-                    height={24}
-                  />
-                  <span>{person.focusSummary}</span>
-                </div>
-              </div>
-            ) : isFounder ? (
-              <div className="founder-browser-stage">
-                <div className="founder-stage-orb">
-                  <img
-                    src={BANSIFY_BROWSER_ICON}
-                    alt="Bansify Browser icon"
-                    width={120}
-                    height={120}
-                  />
-                </div>
-                <p className="stage-kicker">Flagship Creation · 99% Engineered by Pawan</p>
-                <h2>Bansify Browser</h2>
-                <p className="stage-desc">
-                  Dual-engine Firefox &amp; Chrome core with extensions, DevTools, cloud sync,
-                  file manager, notes, custom email inbox, Drive storage, and accounts management.
-                </p>
-                <div className="stage-code-card" aria-hidden="true">
-                  <code>
-                    <span>engines:</span> &quot;Gecko + Chromium&quot;
-                    <br />
-                    <span>suite:</span> &quot;Mail · Drive · Notes · Files&quot;
-                  </code>
-                </div>
+                {isFounder ? (
+                  <div className="portrait-browser-bar">
+                    <img
+                      src={BANSIFY_BROWSER_ICON}
+                      alt="Bansify Browser icon"
+                      width={34}
+                      height={34}
+                    />
+                    <span className="portrait-browser-copy">
+                      <strong>99% Bansify Browser</strong>
+                      <span>Dual Engine · Firefox &amp; Chrome</span>
+                    </span>
+                  </div>
+                ) : (
+                  <div className="portrait-caption-bar">
+                    <img
+                      className="brand-logo-img brand-logo-mini"
+                      src={BANSIFY_LOGO}
+                      alt=""
+                      width={24}
+                      height={24}
+                    />
+                    <span>{person.focusSummary}</span>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="identity-stage">
@@ -333,6 +376,8 @@ export function ProfileSection({ person }: ProfileSectionProps) {
             alt="Bansify logo"
             width={68}
             height={68}
+            loading="lazy"
+            decoding="async"
           />
           {person.bansifySpotlight.showBrowserIcon ? (
             <img
@@ -341,6 +386,8 @@ export function ProfileSection({ person }: ProfileSectionProps) {
               alt="Bansify Browser icon"
               width={64}
               height={64}
+              loading="lazy"
+              decoding="async"
             />
           ) : null}
         </div>
@@ -384,6 +431,7 @@ export function ProfileSection({ person }: ProfileSectionProps) {
                   src={person.portraits.about}
                   alt={person.portraits.aboutAlt}
                   loading="lazy"
+                  decoding="async"
                   width={260}
                   height={260}
                 />
@@ -489,6 +537,8 @@ export function ProfileSection({ person }: ProfileSectionProps) {
                     alt={`${project.title} icon`}
                     width={46}
                     height={46}
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <ScallopBadge tone={project.tone} size="sm" lobes={8}>
@@ -613,6 +663,7 @@ export function ProfileSection({ person }: ProfileSectionProps) {
                 src={person.portraits.outdoors}
                 alt={person.portraits.outdoorsAlt ?? `${person.name} outdoors`}
                 loading="lazy"
+                decoding="async"
                 width={360}
                 height={240}
               />
@@ -625,6 +676,8 @@ export function ProfileSection({ person }: ProfileSectionProps) {
                 alt={isFounder ? 'Bansify Browser' : 'Bansify logo'}
                 width={68}
                 height={68}
+                loading="lazy"
+                decoding="async"
               />
             </div>
           )}
@@ -685,6 +738,8 @@ export function ProfileSection({ person }: ProfileSectionProps) {
               alt="Bansify logo"
               width={40}
               height={40}
+              loading="lazy"
+              decoding="async"
             />
             <span className="social-copy">
               <strong>Bansify</strong>
@@ -811,6 +866,18 @@ export function ProfileSection({ person }: ProfileSectionProps) {
           <span className="pager-role">{nextPerson.role}</span>
         </a>
       </nav>
+
+      {/* Back to top floating button */}
+      {showBackToTop ? (
+        <button
+          type="button"
+          className="back-to-top-btn"
+          aria-label="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          <ArrowUp size={18} strokeWidth={2.1} aria-hidden="true" />
+        </button>
+      ) : null}
 
       {/* Accessible Project Detail Modal */}
       {selectedProject ? (

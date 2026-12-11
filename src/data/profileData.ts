@@ -314,6 +314,12 @@ export const PEOPLE: Person[] = [
       { value: '2', label: 'Web engines (Firefox & Chrome)' },
       { value: '9+', label: 'Inbuilt cloud workspace modules' },
     ],
+    portraits: {
+      hero: '/assets/aistudio/IMG_20261211_171806_107_6a69d166.jpg',
+      about: '/assets/aistudio/IMG_20261211_171806_107_6a69d166.jpg',
+      heroAlt: 'Pawan Kumar Meena — Founder and CTO of Bansify',
+      aboutAlt: 'Pawan Kumar Meena portrait',
+    },
     bansifySpotlight: {
       headline: 'Creator of Bansify Browser.',
       highlight: 'Architecting the Bansify cloud.',
@@ -651,6 +657,12 @@ export const PEOPLE: Person[] = [
       { value: '100%', label: 'Operational focus on shipping' },
       { value: '4+', label: 'Active Bansify product lines' },
     ],
+    portraits: {
+      hero: '/assets/aistudio/IMG_20261211_171724_347_cc22abab.jpg',
+      about: '/assets/aistudio/IMG_20261211_171724_347_cc22abab.jpg',
+      heroAlt: 'Vishnu Meena — Co-founder and COO of Bansify',
+      aboutAlt: 'Vishnu Meena portrait',
+    },
     bansifySpotlight: {
       headline: 'Aligning the team.',
       highlight: 'Scaling the execution.',
@@ -1643,6 +1655,12 @@ export const PEOPLE: Person[] = [
       { value: '12+', label: 'Languages & cloud tools' },
       { value: '99.9%', label: 'Build & release focus' },
     ],
+    portraits: {
+      hero: '/assets/aistudio/IMG_20261211_171727_224_b86208fe.jpg',
+      about: '/assets/aistudio/IMG_20261211_171727_224_b86208fe.jpg',
+      heroAlt: 'Yuvkesh Meena — Founding Engineer at Bansify',
+      aboutAlt: 'Yuvkesh Meena portrait',
+    },
     bansifySpotlight: {
       headline: 'Engineering intelligence.',
       highlight: 'Automating reliability.',

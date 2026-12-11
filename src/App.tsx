@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { HeroSection } from './components/HeroSection';
 import { ProfileSection } from './components/ProfileSection';
 import { SiteFooter } from './components/SiteFooter';
@@ -18,7 +17,6 @@ function currentSlug(): string {
 }
 
 export default function App() {
-  const [searchQuery, setSearchQuery] = useState('');
   const slug = currentSlug();
   const person = slug ? personBySlug(slug) : undefined;
 
@@ -31,22 +29,10 @@ export default function App() {
       <SiteSidebar activeSlug={slug} />
 
       <div className="app-workspace">
-        <SiteHeader
-          activeSlug={slug}
-          activePerson={person}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-        />
+        <SiteHeader activeSlug={slug} activePerson={person} />
 
         <main className="app-main" id="main-content">
-          {person ? (
-            <ProfileSection person={person} />
-          ) : (
-            <HeroSection
-              searchQuery={searchQuery}
-              onClearSearch={() => setSearchQuery('')}
-            />
-          )}
+          {person ? <ProfileSection person={person} /> : <HeroSection />}
         </main>
 
         <SiteFooter />

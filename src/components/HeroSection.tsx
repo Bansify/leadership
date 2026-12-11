@@ -1,11 +1,5 @@
-import { useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Copy,
-  Sparkles,
-} from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, Check, Copy, Sparkles } from 'lucide-react';
 import {
   BANSIFY_BROWSER,
   BANSIFY_LOGO,
@@ -16,34 +10,15 @@ import {
 import { SkillGlyph } from './PortfolioIcons';
 import { ScallopBadge } from './ScallopBadge';
 
-interface HeroSectionProps {
-  searchQuery: string;
-  onClearSearch: () => void;
-}
+const OVERVIEW_HIGHLIGHTS = [
+  { value: '6', label: 'Builders & founders' },
+  { value: '2', label: 'Engines (Firefox & Chrome)' },
+  { value: '9+', label: 'Inbuilt Browser modules' },
+  { value: 'Free', label: 'Bansify Drive storage offer' },
+];
 
-export function HeroSection({ searchQuery, onClearSearch }: HeroSectionProps) {
+export function HeroSection() {
   const [copied, setCopied] = useState(false);
-
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredPeople = useMemo(() => {
-    if (!normalizedQuery) return PEOPLE;
-    return PEOPLE.filter((person) => {
-      const haystack = [
-        person.name,
-        person.handle,
-        person.role,
-        person.location,
-        person.focusSummary,
-        person.heroBio,
-        ...person.skills.map((s) => `${s.title} ${s.stack}`),
-        ...person.projects.map((p) => `${p.title} ${p.summary} ${p.stack.join(' ')}`),
-        ...person.technologies,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(normalizedQuery);
-    });
-  }, [normalizedQuery]);
 
   const handleCopyUrl = async () => {
     try {
@@ -62,55 +37,66 @@ export function HeroSection({ searchQuery, onClearSearch }: HeroSectionProps) {
       {/* Main Hero Banner */}
       <section className="hero-card hero-card-showcase" aria-labelledby="overview-heading">
         <div className="card-blob" aria-hidden="true" />
-        <div className="hero-brand-frame">
-          <img
-            className="brand-logo-img brand-logo-xl"
-            src={BANSIFY_LOGO}
-            alt="Bansify sky-blue logo"
-            width={76}
-            height={76}
-          />
-        </div>
+        <div className="hero-top-row">
+          <div className="hero-brand-frame">
+            <img
+              className="brand-logo-img brand-logo-xl"
+              src={BANSIFY_LOGO}
+              alt="Bansify logo"
+              width={76}
+              height={76}
+            />
+          </div>
 
-        <div className="hero-card-body">
-          <p className="hero-kicker">{SITE.tagline}</p>
-          <h1 id="overview-heading">Bansify Leadership &amp; Builders</h1>
-          <p className="hero-card-desc">
-            Six builders crafting connected consumer cloud software — from the dual-engine{' '}
-            <strong>Bansify Browser</strong> to Account, Mail, Drive, Notes, and AI. Explore our
-            flagship browser and visit each team member&rsquo;s full personal portfolio.
-          </p>
+          <div className="hero-card-body">
+            <p className="hero-kicker">{SITE.tagline}</p>
+            <h1 id="overview-heading">Bansify Leadership &amp; Builders</h1>
+            <p className="hero-card-desc">
+              Six builders crafting connected consumer cloud software — from the dual-engine{' '}
+              <strong>Bansify Browser</strong> to Account, Mail, Drive, Notes, and AI. Explore our
+              flagship browser and visit each team member&rsquo;s full personal portfolio.
+            </p>
 
-          <div className="hero-cta-row">
-            <a className="mint-pill-btn" href="#team-portfolios">
-              Meet the 6 builders
-              <ArrowRight size={16} strokeWidth={2.1} aria-hidden="true" />
-            </a>
-            <a className="surface-pill-btn" href="#bansify-browser">
-              Explore Bansify Browser
-            </a>
-            <div className="hero-copy-row">
-              <span className="copy-pill-text">leadership.bansify.com</span>
-              <button
-                type="button"
-                className="copy-pill-btn"
-                onClick={handleCopyUrl}
-                aria-label="Copy leadership directory link"
-              >
-                {copied ? (
-                  <>
-                    <Check size={14} strokeWidth={2.2} aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy size={14} strokeWidth={2} aria-hidden="true" />
-                    <span>Copy link</span>
-                  </>
-                )}
-              </button>
+            <div className="hero-cta-row">
+              <a className="mint-pill-btn" href="#team-portfolios">
+                Meet the 6 builders
+                <ArrowRight size={16} strokeWidth={2.1} aria-hidden="true" />
+              </a>
+              <a className="surface-pill-btn" href="#bansify-browser">
+                Explore Bansify Browser
+              </a>
+              <div className="hero-copy-row">
+                <span className="copy-pill-text">leadership.bansify.com</span>
+                <button
+                  type="button"
+                  className="copy-pill-btn"
+                  onClick={handleCopyUrl}
+                  aria-label="Copy leadership directory link"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={14} strokeWidth={2.2} aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={14} strokeWidth={2} aria-hidden="true" />
+                      <span>Copy link</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div className="overview-highlights-bar">
+          {OVERVIEW_HIGHLIGHTS.map((item) => (
+            <div className="overview-highlight-item" key={item.label}>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -128,6 +114,7 @@ export function HeroSection({ searchQuery, onClearSearch }: HeroSectionProps) {
                 alt="Bansify Browser icon"
                 width={82}
                 height={82}
+                decoding="async"
               />
             </div>
 
@@ -184,65 +171,52 @@ export function HeroSection({ searchQuery, onClearSearch }: HeroSectionProps) {
           <div>
             <h2 id="leadership-grid-heading">Leadership &amp; Personal Portfolios</h2>
             <p>
-              {normalizedQuery
-                ? `Showing ${filteredPeople.length} of ${PEOPLE.length} portfolios matching "${searchQuery.trim()}".`
-                : 'Select any team member to explore their projects, skills, journey, education, and contact page.'}
+              Select any team member to explore their projects, skills, journey, education, and
+              contact page.
             </p>
           </div>
-          {normalizedQuery ? (
-            <button type="button" className="surface-pill-btn" onClick={onClearSearch}>
-              Reset filter
-            </button>
-          ) : null}
         </div>
 
-        {filteredPeople.length > 0 ? (
-          <div className="leader-grid">
-            {filteredPeople.map((person) => (
-              <article key={person.slug} className="leader-card">
-                <a className="leader-card-link" href={`/${person.slug}/`}>
-                  <div className="leader-card-top">
-                    {person.portraits?.hero ? (
+        <div className="leader-grid">
+          {PEOPLE.map((person) => (
+            <article key={person.slug} className="leader-card">
+              <a className="leader-card-link" href={`/${person.slug}/`}>
+                <div className="leader-card-top">
+                  {person.portraits?.hero ? (
+                    <span className="leader-photo-wrap">
                       <img
                         className="leader-card-photo"
                         src={person.portraits.hero}
-                        alt={person.name}
-                        width={54}
-                        height={54}
+                        alt={person.portraits.heroAlt}
+                        width={58}
+                        height={58}
+                        loading="lazy"
+                        decoding="async"
                       />
-                    ) : (
-                      <ScallopBadge tone={person.tone} size="md" lobes={10}>
-                        <span className="monogram-md">{person.initials}</span>
-                      </ScallopBadge>
-                    )}
-                    <span className="leader-project-count">
-                      {person.projects.length} projects
                     </span>
-                  </div>
+                  ) : (
+                    <ScallopBadge tone={person.tone} size="md" lobes={10}>
+                      <span className="monogram-md">{person.initials}</span>
+                    </ScallopBadge>
+                  )}
+                  <span className="leader-project-count">{person.projects.length} projects</span>
+                </div>
 
-                  <div className="leader-card-body">
-                    <h3>{person.name}</h3>
-                    <p className="leader-card-role">{person.role}</p>
-                    <p className="leader-card-owns">{person.overviewTeaser}</p>
-                    <p className="leader-card-focus">{person.cardFocusLine}</p>
-                  </div>
+                <div className="leader-card-body">
+                  <h3>{person.name}</h3>
+                  <p className="leader-card-role">{person.role}</p>
+                  <p className="leader-card-owns">{person.overviewTeaser}</p>
+                  <p className="leader-card-focus">{person.cardFocusLine}</p>
+                </div>
 
-                  <span className="leader-card-cta">
-                    <span>View full portfolio</span>
-                    <ArrowRight size={15} strokeWidth={2.1} aria-hidden="true" />
-                  </span>
-                </a>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="empty-search-card">
-            <p>No team portfolio matched &ldquo;{searchQuery.trim()}&rdquo;.</p>
-            <button type="button" className="mint-pill-btn" onClick={onClearSearch}>
-              Show all six portfolios
-            </button>
-          </div>
-        )}
+                <span className="leader-card-cta">
+                  <span>View full portfolio</span>
+                  <ArrowRight size={15} strokeWidth={2.1} aria-hidden="true" />
+                </span>
+              </a>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* Bansify Cloud Suite Strip */}
