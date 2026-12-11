@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { HeroSection } from './components/HeroSection';
 import { ProfileSection } from './components/ProfileSection';
 import { SiteFooter } from './components/SiteFooter';
-import { SiteHeader } from './components/SiteHeader';
+import { SiteHeader, SiteSidebar } from './components/SiteHeader';
 import { PEOPLE, personBySlug } from './data/profileData';
 
 /**
@@ -17,19 +18,39 @@ function currentSlug(): string {
 }
 
 export default function App() {
+  const [searchQuery, setSearchQuery] = useState('');
   const slug = currentSlug();
   const person = slug ? personBySlug(slug) : undefined;
 
   return (
-    <div className="site-shell">
+    <div className="app-shell">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <SiteHeader />
-      <main id="main-content">
-        {person ? <ProfileSection person={person} /> : <HeroSection />}
-      </main>
-      <SiteFooter />
+
+      <SiteSidebar activeSlug={slug} />
+
+      <div className="app-workspace">
+        <SiteHeader
+          activeSlug={slug}
+          activePerson={person}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
+
+        <main className="app-main" id="main-content">
+          {person ? (
+            <ProfileSection person={person} />
+          ) : (
+            <HeroSection
+              searchQuery={searchQuery}
+              onClearSearch={() => setSearchQuery('')}
+            />
+          )}
+        </main>
+
+        <SiteFooter />
+      </div>
     </div>
   );
 }

@@ -3,45 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f7f2" />
+    <meta name="theme-color" content="#f3f4fa" />
     <meta name="color-scheme" content="light dark" />
     <script>
       try {
-        const preference = localStorage.getItem('leadership-theme');
+        const preference = localStorage.getItem('leadership-theme') || localStorage.getItem('ceo-profile-theme');
         if (preference === 'light' || preference === 'dark') {
           document.documentElement.setAttribute('data-theme', preference);
         }
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const isDark = preference === 'dark' || (preference !== 'light' && prefersDark);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#212121' : '#f7f7f2');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#111116' : '#f3f4fa');
       } catch {
         // The stylesheet still follows the device theme if storage is unavailable.
       }
     </script>
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="application-name" content="Bansify Leadership" />
-    <meta name="description" content="Bansify builds consumer cloud software — Account, Mail and AI. Six people, six roles, one company at the earliest possible stage." />
+    <meta name="description" content="Meet the six builders shaping Bansify — creators of Bansify Browser, Account, Mail, Drive, Notes, and AI." />
 
-    <title>Bansify — Leadership</title>
+    <title>Bansify — Leadership &amp; Portfolios</title>
     <link rel="canonical" href="https://leadership.bansify.com/" />
-    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/bansify-200x200_25efa895.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/bansify-200x200_25efa895.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="Bansify Leadership" />
-    <meta property="og:title" content="Bansify — Leadership" />
-    <meta property="og:description" content="Six people. Six roles. One company at the earliest possible stage." />
+    <meta property="og:title" content="Bansify — Leadership &amp; Portfolios" />
+    <meta property="og:description" content="Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI." />
     <meta property="og:url" content="https://leadership.bansify.com/" />
 
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Bansify — Leadership" />
-    <meta name="twitter:description" content="Six people. Six roles. One company at the earliest possible stage." />
+    <meta name="twitter:title" content="Bansify — Leadership &amp; Portfolios" />
+    <meta name="twitter:description" content="Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI." />
 
     <script type="application/ld+json">
       {

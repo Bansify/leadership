@@ -1,17 +1,17 @@
 {
   "name": "Bansify Leadership",
   "short_name": "Leadership",
-  "description": "Six people. Six roles. One company at the earliest possible stage.",
+  "description": "Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#212121",
-  "theme_color": "#212121",
+  "background_color": "#111116",
+  "theme_color": "#111116",
   "icons": [
     {
-      "src": "/assets/favicon.ico",
-      "type": "image/x-icon",
-      "sizes": "16x16 32x32"
+      "src": "/assets/aistudio/bansify-200x200_25efa895.png",
+      "type": "image/png",
+      "sizes": "200x200"
     },
     {
       "src": "/assets/icon-192.png",

@@ -21,7 +21,7 @@ const PEOPLE = [
   { slug: 'founder', name: 'Pawan Kumar Meena', role: 'Founder & CTO' },
   { slug: 'cofounder', name: 'Vishnu Meena', role: 'Co-founder & COO' },
   { slug: 'ceo', name: 'Krishna Namdev', role: 'CEO & Founding Engineer' },
-  { slug: 'cmo', name: 'Jaswant Dehariya', role: 'CMO & Founding Engineer' },
+  { slug: 'cmo', name: 'Jaswant Dehariya', role: 'Founding Engineer & Chief Marketing Officer' },
   { slug: 'engineering', name: 'Yuvkesh Meena', role: 'Founding Engineer' },
   { slug: 'gaurav', name: 'Gaurav', role: 'Founding Engineer' },
 ];
@@ -31,16 +31,16 @@ const ROUTES = [
   {
     dir: '',
     canonical: `${SITE_URL}/`,
-    title: 'Bansify — Leadership',
+    title: 'Bansify — Leadership & Portfolios',
     description:
-      'Bansify builds consumer cloud software — Account, Mail and AI. Six people, six roles, one company at the earliest possible stage.',
+      'Meet the six builders shaping Bansify — creators of Bansify Browser, Account, Mail, Drive, Notes, and AI.',
     robots: 'index,follow,max-image-preview:large',
   },
   ...PEOPLE.map((person) => ({
     dir: person.slug,
     canonical: `${SITE_URL}/${person.slug}/`,
     title: `${person.name} — ${person.role} | Bansify`,
-    description: `${person.name} is ${person.role} at Bansify. What they own, their ninety-day aim, and what is not theirs.`,
+    description: `Portfolio of ${person.name}, ${person.role} at Bansify. Explore projects, skills, journey, education, and ways to connect.`,
     robots: 'index,follow,max-image-preview:large',
     person,
   })),
