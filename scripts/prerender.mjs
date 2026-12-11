@@ -13,7 +13,7 @@ import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
 
 const SITE_URL = 'https://leadership.bansify.com';
-const ORG_URL = 'https://www.bansify.com';
+const ORG_URL = 'https://bansify.com';
 const root = process.cwd();
 const rootMarker = '<div id="root"></div>';
 
@@ -103,6 +103,12 @@ function buildPersonGraph(person, canonical, logoPath) {
         url: canonical,
         name: `${person.name} — ${person.role} | Bansify`,
         mainEntity: { '@id': `${canonical}#person` },
+        isPartOf: {
+          '@type': 'WebSite',
+          '@id': `${SITE_URL}/#website`,
+          name: 'Bansify Leadership',
+          url: `${SITE_URL}/`,
+        },
       },
       {
         '@type': 'Person',
@@ -121,9 +127,11 @@ function buildPersonGraph(person, canonical, logoPath) {
         ...(sameAs.length > 0 ? { sameAs } : {}),
         worksFor: {
           '@type': 'Organization',
+          '@id': `${ORG_URL}/#organization`,
           name: 'Bansify',
           url: ORG_URL,
           logo: toAbsoluteUrl(logoPath),
+          sameAs: ['https://github.com/Bansify'],
         },
       },
       {
