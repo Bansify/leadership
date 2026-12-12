@@ -521,7 +521,7 @@ export const PEOPLE: Person[] = [
           'Refining performance, expanding free Drive storage experiences, and unifying every Bansify app under one expressive design system.',
       },
     ],
-    educationSubtitle: 'Self-driven systems engineering paired with formal technical foundations (demo profile data).',
+    educationSubtitle: 'Self-driven systems engineering paired with formal technical foundations.',
     education: [
       {
         title: 'Computer Systems & Software Engineering',
@@ -801,7 +801,7 @@ export const PEOPLE: Person[] = [
         tone: 'lavender',
       },
     ],
-    journeySubtitle: 'Building operational rigor alongside the founding story of Bansify (demo timeline).',
+    journeySubtitle: 'Building operational rigor alongside the founding story of Bansify.',
     journey: [
       {
         phase: 'Foundation',
@@ -828,7 +828,7 @@ export const PEOPLE: Person[] = [
           'Leading day-to-day operations, partner readiness, and team velocity for Bansify’s next milestones.',
       },
     ],
-    educationSubtitle: 'Business operations and management background (demo profile data).',
+    educationSubtitle: 'Business operations and management background.',
     education: [
       {
         title: 'Business Operations & Management',
@@ -1083,7 +1083,7 @@ export const PEOPLE: Person[] = [
         tone: 'amber',
       },
     ],
-    journeySubtitle: 'From writing backend code to leading Bansify as CEO & Founding Engineer (demo timeline).',
+    journeySubtitle: 'From writing backend code to leading Bansify as CEO & Founding Engineer.',
     journey: [
       {
         phase: 'Engineering',
@@ -1110,7 +1110,7 @@ export const PEOPLE: Person[] = [
           'Guiding the company’s next chapter across Bansify Browser, Account, Mail, Drive, and AI.',
       },
     ],
-    educationSubtitle: 'Technical computer science and leadership foundations (demo profile data).',
+    educationSubtitle: 'Technical computer science and leadership foundations.',
     education: [
       {
         title: 'Computer Science & Software Engineering',
@@ -1799,7 +1799,7 @@ export const PEOPLE: Person[] = [
         tone: 'lavender',
       },
     ],
-    journeySubtitle: 'Growing through hands-on engineering and building core systems at Bansify (demo timeline).',
+    journeySubtitle: 'Growing through hands-on engineering and building core systems at Bansify.',
     journey: [
       {
         phase: 'Foundations',
@@ -1826,7 +1826,7 @@ export const PEOPLE: Person[] = [
           'Continuously improving performance, AI usefulness, and engineering quality across Bansify.',
       },
     ],
-    educationSubtitle: 'Technical computer science and continuous engineering studies (demo profile data).',
+    educationSubtitle: 'Technical computer science and continuous engineering studies.',
     education: [
       {
         title: 'Computer Science & Engineering Studies',
@@ -2083,7 +2083,7 @@ export const PEOPLE: Person[] = [
         tone: 'amber',
       },
     ],
-    journeySubtitle: 'Sharpening frontend craft and shipping real features as Founding Engineer (demo timeline).',
+    journeySubtitle: 'Sharpening frontend craft and shipping real features as Founding Engineer.',
     journey: [
       {
         phase: 'Starting Out',
@@ -2110,7 +2110,7 @@ export const PEOPLE: Person[] = [
           'Building crisp product interfaces and refining performance for every new Bansify launch.',
       },
     ],
-    educationSubtitle: 'Computer applications and self-driven frontend engineering studies (demo profile data).',
+    educationSubtitle: 'Computer applications and self-driven frontend engineering studies.',
     education: [
       {
         title: 'Computer Applications & Software Development',
