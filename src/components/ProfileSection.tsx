@@ -172,12 +172,12 @@ export function ProfileSection({ person }: ProfileSectionProps) {
     setFormSubmitted(true);
 
     if (person.contactEmail) {
-      const subject = encodeURIComponent(`[${person.handle}] ${formKind} — ${formName.trim()}`);
+      const subject = encodeURIComponent(`[${person.handle}] ${formKind} - ${formName.trim()}`);
       const body = encodeURIComponent(
         `Name: ${formName.trim()}\nEmail: ${formEmail.trim()}\nTopic: ${formKind}\n\n${formDetails.trim()}`,
       );
       window.location.href = `mailto:${person.contactEmail}?subject=${subject}&body=${body}`;
-      showToast('Opening your email app — message prepared!');
+      showToast('Opening your email app - message prepared!');
     } else {
       showToast(`Thanks ${formName.trim()}! Reach out directly via the social channels above.`);
     }
@@ -839,7 +839,7 @@ export function ProfileSection({ person }: ProfileSectionProps) {
                 <Send size={15} strokeWidth={2.1} aria-hidden="true" />
               </button>
               {formSubmitted ? (
-                <span className="form-sent-note">Message ready — thank you for reaching out!</span>
+                <span className="form-sent-note">Message ready - thank you for reaching out!</span>
               ) : null}
             </div>
           </form>

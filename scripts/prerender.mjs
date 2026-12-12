@@ -1,7 +1,7 @@
 /**
  * Emits seven static HTML files, one per route, so every page carries its own title,
  * description, OpenGraph/Twitter social card, canonical URL, and Schema.org JSON-LD graph
- * in the served HTML — crawlers and social link previews never have to wait for JavaScript.
+ * in the served HTML - crawlers and social link previews never have to wait for JavaScript.
  *
  * Canonical form is the trailing-slash URL that matches the emitted file:
  * https://leadership.bansify.com/founder/
@@ -78,7 +78,7 @@ function buildOverviewGraph(people, logoPath, browserIconPath) {
         itemListElement: people.map((person, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          name: `${person.name} — ${person.role}`,
+          name: `${person.name} - ${person.role}`,
           url: `${SITE_URL}/${person.slug}/`,
         })),
       },
@@ -101,7 +101,7 @@ function buildPersonGraph(person, canonical, logoPath) {
         '@type': 'ProfilePage',
         '@id': `${canonical}#profilepage`,
         url: canonical,
-        name: `${person.name} — ${person.role} | Bansify`,
+        name: `${person.name} - ${person.role} | Bansify`,
         mainEntity: { '@id': `${canonical}#person` },
         isPartOf: {
           '@type': 'WebSite',
@@ -242,13 +242,13 @@ try {
     {
       dir: '',
       canonical: `${SITE_URL}/`,
-      title: 'Bansify Leadership – Builders of Bansify Browser & Cloud',
+      title: 'Bansify Leadership - Builders of Bansify Browser & Cloud',
       description:
         "Meet the six builders behind Bansify Browser, Account, Mail, Drive, Notes, and AI. Explore our dual-engine browser and every leader's portfolio.",
       robots: 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
       ogType: 'website',
       ogImage: toAbsoluteUrl(BANSIFY_BROWSER_ICON),
-      ogImageAlt: 'Bansify Browser — Dual-engine consumer cloud workspace',
+      ogImageAlt: 'Bansify Browser - Dual-engine consumer cloud workspace',
       jsonLd: buildOverviewGraph(PEOPLE, BANSIFY_LOGO, BANSIFY_BROWSER_ICON),
     },
     ...PEOPLE.map((person) => {
@@ -259,12 +259,12 @@ try {
       return {
         dir: person.slug,
         canonical,
-        title: `${person.name} – ${person.shortRole} | Bansify`,
+        title: `${person.name} - ${person.shortRole} | Bansify`,
         description: `Explore ${person.name}'s portfolio (${person.role} at Bansify). Discover projects, skills, journey, education, and ways to collaborate.`,
         robots: 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
         ogType: 'profile',
         ogImage,
-        ogImageAlt: person.portraits?.heroAlt || `${person.name} — ${person.role} at Bansify`,
+        ogImageAlt: person.portraits?.heroAlt || `${person.name} - ${person.role} at Bansify`,
         jsonLd: buildPersonGraph(person, canonical, BANSIFY_LOGO),
       };
     }),

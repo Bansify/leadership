@@ -1,4 +1,4 @@
-# Bansify — Leadership
+# Bansify - Leadership
 
 The leadership page for Bansify, served at **https://leadership.bansify.com**.
 
@@ -7,7 +7,7 @@ that states what they own, their ninety-day aim, and what is not theirs.
 
 | Route | Person | Role | Reports to |
 | --- | --- | --- | --- |
-| `/` | — | overview, six cards | — |
+| `/` | - | overview, six cards | - |
 | `/founder/` | Pawan Kumar Meena | Founder & CTO | nobody |
 | `/cofounder/` | Vishnu Meena | Co-founder & COO | Founder & CTO |
 | `/ceo/` | Krishna Namdev | CEO & Founding Engineer | Founder & CTO |
@@ -18,7 +18,7 @@ that states what they own, their ninety-day aim, and what is not theirs.
 ## Rules the site holds to
 
 - Bansify is **not a registered company**; the footer says so on every page, in the HTML.
-- "Founding Engineer" is a date, not a rank — the CEO and the Founding Engineer hold the same
+- "Founding Engineer" is a date, not a rank - the CEO and the Founding Engineer hold the same
   title. Nobody is described as junior, an intern, a contributor or a future executive.
 - No photographs, no analytics, no cookies, no contact form, no `@bansify.com` address (the
   zone has no MX record).

@@ -52,7 +52,7 @@ export function HeroSection() {
             <p className="hero-kicker">{SITE.tagline}</p>
             <h1 id="overview-heading">Bansify Leadership &amp; Builders</h1>
             <p className="hero-card-desc">
-              Six builders crafting connected consumer cloud software — from the dual-engine{' '}
+              Six builders crafting connected consumer cloud software - from the dual-engine{' '}
               <strong>Bansify Browser</strong> to Account, Mail, Drive, Notes, and AI. Explore our
               flagship browser and visit each team member&rsquo;s full personal portfolio.
             </p>

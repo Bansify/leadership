@@ -6,7 +6,7 @@ import { PEOPLE, personBySlug } from './data/profileData';
 
 /**
  * Seven routes on one host, resolved from the path: "/" is the overview and every person has a
- * directory of their own. No router dependency — the prerenderer writes the same paths as
+ * directory of their own. No router dependency - the prerenderer writes the same paths as
  * static files, so a deep link works on first paint and on refresh.
  */
 function currentSlug(): string {

@@ -20,7 +20,7 @@ export default defineConfig({
     strictPort: true,
     allowedHosts: previewHosts,
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
-    // Do not modify—file watching is disabled to prevent flickering during agent edits.
+    // Do not modify-file watching is disabled to prevent flickering during agent edits.
     hmr: !disableHmr,
     // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
     watch: disableHmr ? null : {},

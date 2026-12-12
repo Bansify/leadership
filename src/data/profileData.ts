@@ -162,15 +162,15 @@ export const BANSIFY_BROWSER_ICON = '/assets/aistudio/icon_e0438ea1.png';
 
 export const SITE = {
   name: 'Bansify',
-  title: 'Bansify — Leadership & Builders',
+  title: 'Bansify - Leadership & Builders',
   tagline: 'Consumer Cloud Software & Dual-Engine Browser',
   description:
-    'Meet the six builders shaping Bansify — creators of Bansify Browser, Account, Mail, Drive, Notes, and AI.',
+    'Meet the six builders shaping Bansify - creators of Bansify Browser, Account, Mail, Drive, Notes, and AI.',
   url: 'https://leadership.bansify.com',
   orgUrl: 'https://www.bansify.com',
   githubUrl: 'https://github.com/Bansify',
   footerNote:
-    'Bansify builds connected consumer cloud software — Bansify Browser, Account, Mail, Drive, Notes, and AI.',
+    'Bansify builds connected consumer cloud software - Bansify Browser, Account, Mail, Drive, Notes, and AI.',
 };
 
 export interface BrowserFeature {
@@ -185,7 +185,7 @@ export const BANSIFY_BROWSER = {
   subtitle: 'Built 99% by Founder & CTO Pawan Kumar Meena',
   headline: 'One workspace. Two engines. Your entire cloud built in.',
   description:
-    'Bansify Browser reimagines the modern web browser as a complete personal cloud hub — combining a dual-engine Firefox & Chrome core with native extensions, developer tools, cloud sync, file management, notes, custom email, Drive storage, and unified account controls.',
+    'Bansify Browser reimagines the modern web browser as a complete personal cloud hub - combining a dual-engine Firefox & Chrome core with native extensions, developer tools, cloud sync, file management, notes, custom email, Drive storage, and unified account controls.',
   icon: BANSIFY_BROWSER_ICON,
   builderSlug: 'founder',
   builderName: 'Pawan Kumar Meena',
@@ -305,7 +305,7 @@ export const PEOPLE: Person[] = [
       'Product Designer.',
     ],
     heroBio:
-      'Founder and Chief Technology Officer of Bansify. I architected and built 99% of Bansify Browser — uniting dual Firefox & Chrome engines with extensions, DevTools, cloud sync, file manager, notes, custom email, Drive, and unified account management.',
+      'Founder and Chief Technology Officer of Bansify. I architected and built 99% of Bansify Browser - uniting dual Firefox & Chrome engines with extensions, DevTools, cloud sync, file manager, notes, custom email, Drive, and unified account management.',
     overviewTeaser:
       'Lead creator of Bansify Browser (99% engineered by Pawan) and chief architect across Bansify Account, Mail, Drive, and AI.',
     cardFocusLine: 'Bansify Browser · Dual Engine · Cloud Sync · Architecture',
@@ -317,14 +317,14 @@ export const PEOPLE: Person[] = [
     portraits: {
       hero: '/assets/aistudio/IMG_20261211_171806_107_6a69d166.jpg',
       about: '/assets/aistudio/IMG_20261211_171806_107_6a69d166.jpg',
-      heroAlt: 'Pawan Kumar Meena — Founder and CTO of Bansify',
+      heroAlt: 'Pawan Kumar Meena - Founder and CTO of Bansify',
       aboutAlt: 'Pawan Kumar Meena portrait',
     },
     bansifySpotlight: {
       headline: 'Creator of Bansify Browser.',
       highlight: 'Architecting the Bansify cloud.',
       description:
-        'As Founder & CTO at Bansify, Pawan drives the technical vision and builds core consumer software from the ground up — led by Bansify Browser, a unified dual-engine browser with cloud sync, file manager, notes, custom email inbox, Drive storage, and account management.',
+        'As Founder & CTO at Bansify, Pawan drives the technical vision and builds core consumer software from the ground up - led by Bansify Browser, a unified dual-engine browser with cloud sync, file manager, notes, custom email inbox, Drive storage, and account management.',
       focusAreas: ['Founder & CTO', '99% Bansify Browser', 'Dual-Engine Systems', 'Cloud Suite'],
       ctaLabel: 'Visit Bansify.com',
       ctaUrl: 'https://www.bansify.com',
@@ -335,7 +335,7 @@ export const PEOPLE: Person[] = [
       'Focused on ambitious consumer software where speed, deep engineering, and everyday utility come together.',
     aboutParagraphs: [
       "I'm Pawan Kumar Meena, Founder and CTO of Bansify. My core obsession is building fast, cohesive consumer cloud software that replaces fragmented tools with one calm, powerful workspace.",
-      'My flagship creation is Bansify Browser — engineered 99% end-to-end with a dual-engine architecture combining Firefox and Chrome compatibility, full extension support, developer tools, real-time cloud sync, an inbuilt file manager, native notes, a custom email inbox, Bansify Drive with free storage, and centralized account controls.',
+      'My flagship creation is Bansify Browser - engineered 99% end-to-end with a dual-engine architecture combining Firefox and Chrome compatibility, full extension support, developer tools, real-time cloud sync, an inbuilt file manager, native notes, a custom email inbox, Bansify Drive with free storage, and centralized account controls.',
       'Beyond the browser runtime, I design the shared visual language and core platform foundations powering Bansify Account, Bansify Mail, Bansify Drive, and Bansify AI so every product feels unmistakably unified.',
     ],
     traits: [
@@ -444,7 +444,7 @@ export const PEOPLE: Person[] = [
         summary:
           'Integrated email client with custom @bansify.com addresses, fast inbox triage, and native browser notifications.',
         details:
-          'Built to work both standalone and natively embedded inside Bansify Browser — giving every user a clean custom email address, organized folders, and instant search.',
+          'Built to work both standalone and natively embedded inside Bansify Browser - giving every user a clean custom email address, organized folders, and instant search.',
         stack: ['Custom Email', 'Inbox UI', 'Cloud Mail', 'Realtime Sync'],
         tone: 'rose',
       },
@@ -612,7 +612,7 @@ export const PEOPLE: Person[] = [
     lifestyleHeading: 'Great software should feel like',
     lifestyleHighlight: 'a quiet superpower.',
     lifestyleCaption:
-      'Building consumer cloud tools from first principles — fast, unified, and designed for real people.',
+      'Building consumer cloud tools from first principles - fast, unified, and designed for real people.',
     socials: [
       { platform: 'GitHub', subtitle: 'Bansify open-source & engineering', url: 'https://github.com/Bansify' },
       { platform: 'X', subtitle: 'Product & browser updates' },
@@ -648,7 +648,7 @@ export const PEOPLE: Person[] = [
       'Ecosystem Builder.',
     ],
     heroBio:
-      'Co-founder and Chief Operating Officer at Bansify. I turn ambitious product roadmaps into smooth day-to-day execution — aligning operations, finance, release planning, and partner coordination across the Bansify suite.',
+      'Co-founder and Chief Operating Officer at Bansify. I turn ambitious product roadmaps into smooth day-to-day execution - aligning operations, finance, release planning, and partner coordination across the Bansify suite.',
     overviewTeaser:
       'Co-founder steering operations, release execution, vendor relationships, and day-to-day clarity across Bansify.',
     cardFocusLine: 'Operations · Finance · Product Coordination · Delivery',
@@ -660,14 +660,14 @@ export const PEOPLE: Person[] = [
     portraits: {
       hero: '/assets/aistudio/IMG_20261211_171724_347_cc22abab.jpg',
       about: '/assets/aistudio/IMG_20261211_171724_347_cc22abab.jpg',
-      heroAlt: 'Vishnu Meena — Co-founder and COO of Bansify',
+      heroAlt: 'Vishnu Meena - Co-founder and COO of Bansify',
       aboutAlt: 'Vishnu Meena portrait',
     },
     bansifySpotlight: {
       headline: 'Aligning the team.',
       highlight: 'Scaling the execution.',
       description:
-        'As Co-founder & COO at Bansify, Vishnu ensures every product milestone — from Bansify Browser launches to Drive storage tiers and Mail onboarding — moves forward with operational discipline and financial clarity.',
+        'As Co-founder & COO at Bansify, Vishnu ensures every product milestone - from Bansify Browser launches to Drive storage tiers and Mail onboarding - moves forward with operational discipline and financial clarity.',
       focusAreas: ['Co-founder & COO', 'Operations & Finance', 'Release Coordination'],
       ctaLabel: 'Explore Bansify.com',
       ctaUrl: 'https://www.bansify.com',
@@ -936,7 +936,7 @@ export const PEOPLE: Person[] = [
       'Platform Strategist.',
     ],
     heroBio:
-      'CEO and Founding Engineer at Bansify. I combine executive direction with hands-on systems engineering — representing Bansify externally while building reliable cloud backend services, security foundations, and store-ready platform infrastructure.',
+      'CEO and Founding Engineer at Bansify. I combine executive direction with hands-on systems engineering - representing Bansify externally while building reliable cloud backend services, security foundations, and store-ready platform infrastructure.',
     overviewTeaser:
       'CEO & Founding Engineer bridging company strategy, store & legal presence, and resilient cloud backend engineering.',
     cardFocusLine: 'Executive Strategy · Cloud Backend · Security · Store Identity',
@@ -960,7 +960,7 @@ export const PEOPLE: Person[] = [
     aboutParagraphs: [
       "I'm Krishna Namdev, CEO and Founding Engineer at Bansify. At a young consumer software company, leadership means both representing the company clearly to the outside world and writing dependable production code alongside the team.",
       'On the strategic side, I steward Bansify’s long-term vision, app store & publisher verification, legal readiness, and external partnerships. On the engineering side, I focus on scalable APIs, authentication security, database reliability, and cloud backend services.',
-      'My goal is to make Bansify a trusted household name for consumer cloud software — built with honesty, speed, and deep technical craftsmanship.',
+      'My goal is to make Bansify a trusted household name for consumer cloud software - built with honesty, speed, and deep technical craftsmanship.',
     ],
     traits: [
       'Engineer-CEO',
@@ -1173,7 +1173,7 @@ export const PEOPLE: Person[] = [
       {
         number: '02',
         title: 'Ownership',
-        description: 'Lead from the front — both in strategic decisions and in the codebase.',
+        description: 'Lead from the front - both in strategic decisions and in the codebase.',
       },
       {
         number: '03',
@@ -1233,7 +1233,7 @@ export const PEOPLE: Person[] = [
       hero: '/assets/jaswant-hero.webp',
       about: '/assets/jaswant-about.webp',
       outdoors: '/assets/jaswant-outdoors.webp',
-      heroAlt: 'Jaswant Dehariya — outdoor profile portrait',
+      heroAlt: 'Jaswant Dehariya - outdoor profile portrait',
       aboutAlt: 'Jaswant Dehariya portrait artwork',
       outdoorsAlt: 'Jaswant Dehariya outdoors, enjoying a moment beyond coding',
     },
@@ -1477,20 +1477,20 @@ export const PEOPLE: Person[] = [
     educationSubtitle: 'My academic journey, from school education to current higher studies.',
     education: [
       {
-        title: 'Primary education · Classes 1–5',
+        title: 'Primary education · Classes 1-5',
         institution: 'Govt. Primary School Kharsaru',
       },
       {
-        title: 'Middle school · Classes 6–8',
+        title: 'Middle school · Classes 6-8',
         institution: 'Govt. Middle School Kharsaru',
       },
       {
-        title: 'High school · Classes 9–10',
+        title: 'High school · Classes 9-10',
         institution: 'Govt. High School Kharsaru',
         note: 'Class 10 · 81.6%',
       },
       {
-        title: 'Higher secondary · Classes 11–12',
+        title: 'Higher secondary · Classes 11-12',
         institution: 'Govt. C.M. Rise School Keolari · Biology stream',
         note: 'Class 12 · 76.6%',
       },
@@ -1658,7 +1658,7 @@ export const PEOPLE: Person[] = [
     portraits: {
       hero: '/assets/aistudio/IMG_20261211_171727_224_b86208fe.jpg',
       about: '/assets/aistudio/IMG_20261211_171727_224_b86208fe.jpg',
-      heroAlt: 'Yuvkesh Meena — Founding Engineer at Bansify',
+      heroAlt: 'Yuvkesh Meena - Founding Engineer at Bansify',
       aboutAlt: 'Yuvkesh Meena portrait',
     },
     bansifySpotlight: {
@@ -1674,7 +1674,7 @@ export const PEOPLE: Person[] = [
     aboutSubtitle:
       'Passionate about turning complex technical problems into reliable, maintainable software.',
     aboutParagraphs: [
-      "I'm Yuvkesh Meena, a Founding Engineer at Bansify. I love building rock-solid software systems — from intelligent AI workflows and backend services to smooth web and mobile interfaces.",
+      "I'm Yuvkesh Meena, a Founding Engineer at Bansify. I love building rock-solid software systems - from intelligent AI workflows and backend services to smooth web and mobile interfaces.",
       'A big part of my focus is engineering velocity: designing automated build pipelines, keeping codebases clean through thorough reviews, and making sure every Bansify release is fast, tested, and ready for real users.',
       'Whether wiring up Bansify AI capabilities or optimizing cross-platform performance, I aim for clarity, speed, and thoughtful engineering in every commit.',
     ],
@@ -1949,7 +1949,7 @@ export const PEOPLE: Person[] = [
       headline: 'Crafting the interface.',
       highlight: 'Polishing every detail.',
       description:
-        'As Founding Engineer at Bansify, Gaurav focuses purely on engineering excellence — building responsive interfaces, shipping product features, verifying cross-device quality, and optimizing runtime performance.',
+        'As Founding Engineer at Bansify, Gaurav focuses purely on engineering excellence - building responsive interfaces, shipping product features, verifying cross-device quality, and optimizing runtime performance.',
       focusAreas: ['Founding Engineer', 'UI & Frontend Craft', 'QA & Performance'],
       ctaLabel: 'Explore Bansify.com',
       ctaUrl: 'https://www.bansify.com',
@@ -1958,7 +1958,7 @@ export const PEOPLE: Person[] = [
     aboutSubtitle:
       'Dedicated to clean UI architecture, fast load times, and reliable product features across desktop and mobile.',
     aboutParagraphs: [
-      "I'm Gaurav, a Founding Engineer at Bansify. My focus is completely on product engineering — translating design concepts into responsive, accessible, and ultra-smooth software experiences.",
+      "I'm Gaurav, a Founding Engineer at Bansify. My focus is completely on product engineering - translating design concepts into responsive, accessible, and ultra-smooth software experiences.",
       'I work across our web interfaces and cloud features to refine layouts, test edge cases across screen sizes, eliminate visual rough edges, and keep bundle sizes and runtime speed lean.',
       'Great consumer products win through consistency and polish. Every button state, keyboard shortcut, and smooth transition matters to the people using Bansify every day.',
     ],
